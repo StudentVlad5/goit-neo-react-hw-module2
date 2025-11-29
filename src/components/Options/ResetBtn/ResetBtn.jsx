@@ -1,4 +1,4 @@
-import { surveySummary } from '../../../CONSTANTS/constants';
+// import { surveySummary } from '../../../CONSTANTS/constants';
 import css from '../Options.module.css';
 
 const ResetBtn = ({ setOpinionSummary }) => {
@@ -7,7 +7,13 @@ const ResetBtn = ({ setOpinionSummary }) => {
       <button
         type="button"
         className={css.btnOption}
-        onClick={() => setOpinionSummary(surveySummary)}
+        onClick={() =>
+          setOpinionSummary({
+            good: 0,
+            neutral: 0,
+            bad: 0,
+          })
+        }
       >
         Reset
       </button>

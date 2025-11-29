@@ -1,4 +1,4 @@
-const Title = ({ cafeName, titleDescription }) => {
+const Description = ({ cafeName, titleDescription }) => {
   return (
     <>
       <h1>{cafeName}</h1>
@@ -7,4 +7,4 @@ const Title = ({ cafeName, titleDescription }) => {
   );
 };
 
-export default Title;
+export default Description;

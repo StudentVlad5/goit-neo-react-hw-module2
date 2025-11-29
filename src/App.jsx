@@ -1,12 +1,7 @@
 import { useEffect, useState } from 'react';
 import './App.css';
-import Title from './components/Title/Title';
-import {
-  cafeName,
-  titleDescription,
-  btnOptions,
-  surveySummary,
-} from './CONSTANTS/constants';
+import Description from './components/Description/Description';
+import { cafeName, titleDescription, btnOptions } from './CONSTANTS/constants';
 import Options from './components/Options/Options';
 import Feedback from './components/Feedback/Feedback';
 import Notification from './components/Notification/Notification';
@@ -14,11 +9,10 @@ import Statistic from './components/Statistic/Statistic';
 import { readFromLocalStorage, saveToLocalStorage } from './assets/helper';
 
 function App() {
-  const [opinionSummary, setOpinionSummary] = useState(
-    readFromLocalStorage('data')
-      ? JSON.parse(readFromLocalStorage('data'))
-      : surveySummary
-  );
+  const [opinionSummary, setOpinionSummary] = useState(() => {
+    const savedData = readFromLocalStorage('data');
+    return savedData ? JSON.parse(savedData) : { good: 0, neutral: 0, bad: 0 };
+  });
 
   useEffect(() => {
     saveToLocalStorage(opinionSummary);
@@ -29,31 +23,42 @@ function App() {
     0
   );
 
-  const handlePositiveParth = () => {
-    if (
-      totalFeedback !== 0 &&
-      typeof totalFeedback === 'number' &&
-      opinionSummary &&
-      typeof opinionSummary?.good === 'number'
-    )
-      return Math.round((opinionSummary?.good / totalFeedback) * 100);
+  const updateFeedback = feedbackType => {
+    setOpinionSummary(prev => ({
+      ...prev,
+      [feedbackType]: prev[feedbackType] + 1,
+    }));
   };
 
-  const positiveParth = handlePositiveParth();
+  const resetFeedback = () => {
+    setOpinionSummary({
+      good: 0,
+      neutral: 0,
+      bad: 0,
+    });
+  };
+
+  const positiveParth = totalFeedback
+    ? Math.round((opinionSummary.good / totalFeedback) * 100)
+    : 0;
 
   return (
     <>
-      <Title cafeName={cafeName} titleDescription={titleDescription} />
+      <Description cafeName={cafeName} titleDescription={titleDescription} />
+
       <Options
         btnOptions={btnOptions}
-        setOpinionSummary={setOpinionSummary}
+        updateFeedback={updateFeedback}
         totalFeedback={totalFeedback}
+        onReset={resetFeedback}
       />
-      {totalFeedback ? (
+
+      {totalFeedback > 0 ? (
         <Feedback opinionSummary={opinionSummary} />
       ) : (
         <Notification />
       )}
+
       <Statistic positiveParth={positiveParth} totalFeedback={totalFeedback} />
     </>
   );

@@ -1,14 +1,7 @@
 import css from './Options.module.css';
 import ResetBtn from './ResetBtn/ResetBtn';
 
-const Options = ({ btnOptions, setOpinionSummary, totalFeedback }) => {
-  const updateFeedback = feedbackType => {
-    setOpinionSummary(prev => ({
-      ...prev,
-      [feedbackType]: prev[feedbackType] + 1,
-    }));
-  };
-
+const Options = ({ btnOptions, totalFeedback, updateFeedback, onReset }) => {
   return (
     <ul className={css.btnContainer}>
       {Array.isArray(btnOptions) &&
@@ -26,9 +19,7 @@ const Options = ({ btnOptions, setOpinionSummary, totalFeedback }) => {
             </li>
           );
         })}
-      {totalFeedback !== 0 && (
-        <ResetBtn setOpinionSummary={setOpinionSummary} />
-      )}
+      {totalFeedback !== 0 && <ResetBtn setOpinionSummary={onReset} />}
     </ul>
   );
 };
