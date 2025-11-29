@@ -1,0 +1,10 @@
+.statisticContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 30px;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 900;
+}

@@ -1,0 +1,28 @@
+.btnContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px;
+}
+
+.btnOption {
+  display: block;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 8px 16px;
+  background: rgb(230, 227, 227);
+  text-transform: capitalize;
+  border-radius: 6px;
+  border: 1px solid black;
+  color: black;
+  cursor: pointer;
+  transition: all 2s cubic-bezier(0.15, 0.1, 0.1, 0.1);
+}
+.btnOption:active,
+.btnOption:hover {
+  background-color: rgb(71, 71, 71);
+  color: white;
+  transition: all 0.3s cubic-bezier(0.15, 0.1, 0.15, 0.1);
+}
